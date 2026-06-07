@@ -88,15 +88,7 @@ const documents = [
             mood: "温馨",
         },
     }),
-    new Document({
-        pageContent: `后来光光给东东戴了绿帽子，东东一怒之下杀了光光，然后自杀了。`,
-        metadata: {
-            chapter: 8,
-            character: "光光和东东",
-            type: "意外",
-            mood: "悲伤",
-        },
-    }),
+
 ];
 
 const vectorStore = await MemoryVectorStore.fromDocuments(
