@@ -88,6 +88,15 @@ const documents = [
             mood: "温馨",
         },
     }),
+    new Document({
+        pageContent: `后来光光给东东戴了绿帽子，东东一怒之下杀了光光，然后自杀了。`,
+        metadata: {
+            chapter: 8,
+            character: "光光和东东",
+            type: "意外",
+            mood: "悲伤",
+        },
+    }),
 ];
 
 const vectorStore = await MemoryVectorStore.fromDocuments(
@@ -98,7 +107,7 @@ const vectorStore = await MemoryVectorStore.fromDocuments(
 const retriever = vectorStore.asRetriever({ k: 3 });
 
 const questions = [
-    "东东和光光是怎么成为朋友的？"
+    "东东怎么死的？"
 ];
 
 for (const question of questions) {
@@ -120,7 +129,7 @@ for (const question of questions) {
             scoredDoc.pageContent === doc.pageContent
         );
         const score = scoredResult ? scoredResult[1] : null;
-        const similarity = score !== null ? (1 - score).toFixed(4) : "N/A";
+        const similarity = score !== null ? (score).toFixed(4) : "N/A";
 
         console.log(`\n[文档 ${i + 1}] 相似度: ${similarity}`);
         console.log(`内容: ${doc.pageContent}`);
